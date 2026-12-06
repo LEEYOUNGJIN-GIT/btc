@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import subprocess
 import sys
 from decimal import Decimal
 from pathlib import Path
@@ -26,6 +28,11 @@ DEFAULT_MINUTE_DIR = Path("data/minute")
 DEFAULT_DAILY_DIR = Path("data/daily")
 DEFAULT_REPORT_JSON = Path("data/reports/analysis.json")
 DEFAULT_REPORT_MD = Path("data/reports/analysis.md")
+# CI 가 생성물을 커밋할 때 쓰는 메시지. 워크플로의 기존 커밋 스텝과 같은 문구입니다.
+DATA_COMMIT_MESSAGE = "chore: refresh UTC OHLCV and scalping report"
+DATA_COMMIT_PATHS = ("data/daily", "data/minute", "data/reports")
+CI_COMMITTER_NAME = "github-actions[bot]"
+CI_COMMITTER_EMAIL = "41898282+github-actions[bot]@users.noreply.github.com"
 
 
 def _dec(value: Decimal) -> str:
@@ -326,6 +333,56 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _git(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", *args],
+        check=check,
+        text=True,
+        capture_output=True,
+    )
+
+
+def commit_generated_data() -> bool:
+    """GitHub Actions 러너에서 방금 만든 CSV·리포트를 커밋·푸시합니다.
+
+    워크플로의 `stefanzweifel/git-auto-commit-action` 은 여러 줄 file_pattern 의
+    첫 줄만 `git add` 에 넘깁니다( entrypoint 의 `read -r -a ... <<< "$INPUT_FILE_PATTERN"` ,
+    개행에서 끊김). 그래서 `data/daily/*.csv` 만 커밋되고 분봉 CSV·리포트가
+    빠졌습니다. 그 자리를 이 함수가 대신 채웁니다.
+
+    GITHUB_ACTIONS 가 "true" 가 아니면(로컬 봇·수동 실행) 아무 일도 하지 않고
+    True 를 돌려줍니다. 커밋이 필요 없을 때도 True 입니다.
+    """
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return True
+    branch = os.environ.get("GITHUB_REF_NAME") or ""
+    if not branch:
+        logger.warning("GITHUB_REF_NAME 이 없어 데이터 커밋을 건너뜁니다.")
+        return False
+    try:
+        _git("add", "-A", "--", *DATA_COMMIT_PATHS)
+        if _git("diff", "--cached", "--quiet", check=False).returncode == 0:
+            logger.info("커밋할 데이터 변경이 없습니다.")
+            return True
+        _git(
+            "-c", f"user.name={CI_COMMITTER_NAME}",
+            "-c", f"user.email={CI_COMMITTER_EMAIL}",
+            "commit",
+            "-m",
+            DATA_COMMIT_MESSAGE,
+        )
+        _git("push", "origin", f"HEAD:{branch}")
+    except subprocess.CalledProcessError as exc:
+        logger.error(
+            "데이터 커밋·푸시 실패 (git %s): %s",
+            exc.cmd[1] if len(exc.cmd) > 1 else "",
+            (exc.stderr or "").strip(),
+        )
+        return False
+    logger.info("데이터 커밋·푸시 완료 (%s)", branch)
+    return True
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     setup_logger("report.log", "INFO")
@@ -352,6 +409,8 @@ def main(argv: list[str] | None = None) -> int:
     logger.info("리포트 저장 %s , %s", json_path, md_path)
     if not report["minute"] and not report["daily"]:
         logger.error("분석할 CSV 가 없습니다. backfill 후 다시 실행하세요.")
+        return 1
+    if not commit_generated_data():
         return 1
     return 0
 

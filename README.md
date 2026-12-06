@@ -86,6 +86,8 @@ python -m unittest discover -s tests -v
 
 Actions는 공개 시세만 쓰며 API 키가 필요 없습니다. 워크플로: `.github/workflows/refresh-ohlcv.yml`.
 
+Actions 러너에서 `report.py` 는 리포트를 저장한 뒤 생성된 `data/daily`·`data/minute`·`data/reports` 변경분을 스스로 커밋·푸시합니다(`GITHUB_ACTIONS=true` 일 때만, 로컬 실행은 그대로). 워크플로의 `git-auto-commit-action` 스텝은 남아 있지만 변경이 없으면 아무 것도 하지 않습니다.
+
 로컬에서 같은 작업을 하려면:
 
 ```bash
