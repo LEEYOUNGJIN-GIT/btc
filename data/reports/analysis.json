@@ -2,27 +2,27 @@
   "minute": [
     {
       "path": "data/minute/ohlcv_USDT-BTC.csv",
-      "bar_count": 2017,
+      "bar_count": 2019,
       "first_open_time_utc": "2026-11-29T05:02:00",
-      "last_open_time_utc": "2026-12-06T04:55:00",
+      "last_open_time_utc": "2026-12-06T04:57:00",
       "dynamic_levels": {
         "support": "43000.0000000000",
-        "resistance": "44389.2320000000",
-        "grid_rate": "0.002355396960131370613881109580",
-        "grid_rate_pct": "0.2355%",
-        "atr": "103.7528571428571428571428571",
-        "atr_rate_pct": "0.2355%",
-        "mean_range_rate_pct": "0.0879%",
+        "resistance": "44329.1030000000",
+        "grid_rate": "0.002507365627271261271298430404",
+        "grid_rate_pct": "0.2507%",
+        "atr": "110.6614285714285714285714286",
+        "atr_rate_pct": "0.2507%",
+        "mean_range_rate_pct": "0.0867%",
         "round_trip_fee_rate_pct": "0.1000%",
         "sample_size": 120,
-        "last_close": "44048.99000000"
+        "last_close": "44134.54000000"
       },
       "history": {
-        "total_return_pct": "-25.7522%",
+        "total_return_pct": "-25.6080%",
         "max_drawdown_pct": "33.1321%",
-        "mean_range_rate_pct": "0.1328%",
+        "mean_range_rate_pct": "0.1327%",
         "first_close": "59327.02000000",
-        "last_close": "44048.99000000",
+        "last_close": "44134.54000000",
         "high": "61559.34000000",
         "low": "41163.44000000"
       },
@@ -69,18 +69,18 @@
         "grid_rate": "0.004",
         "grid_rate_pct": "0.4000%",
         "atr": "3510.582142857142857142857143",
-        "atr_rate_pct": "7.9697%",
-        "mean_range_rate_pct": "5.4069%",
+        "atr_rate_pct": "7.9543%",
+        "mean_range_rate_pct": "5.3964%",
         "round_trip_fee_rate_pct": "0.1000%",
         "sample_size": 120,
-        "last_close": "44048.99000000"
+        "last_close": "44134.54000000"
       },
       "history": {
-        "total_return_pct": "-12.6156%",
+        "total_return_pct": "-12.4459%",
         "max_drawdown_pct": "69.2505%",
         "mean_range_rate_pct": "4.1586%",
         "first_close": "50408.30800000",
-        "last_close": "44048.99000000",
+        "last_close": "44134.54000000",
         "high": "125989.00000000",
         "low": "14503.00000000"
       },
@@ -122,25 +122,25 @@
       "actionable": false,
       "reason": "일봉 지지 이탈",
       "zone_low": "43000.0000000000",
-      "zone_high": "43555.692800000000",
+      "zone_high": "43531.641200000000",
       "target_rate_pct": "0.4000%",
       "stop_rate_pct": "0.5000%",
-      "reference_buy": "43277.84",
-      "target_sell": "43450.96",
-      "stop_price": "43061.45",
-      "daily_position_pct": "-58.4176%",
-      "daily_sma": "57800.48500000",
+      "reference_buy": "43265.82",
+      "target_sell": "43438.89",
+      "stop_price": "43049.49",
+      "daily_position_pct": "-58.0863%",
+      "daily_sma": "57804.76250000",
       "minute_levels": {
         "support": "43000.0000000000",
-        "resistance": "44389.2320000000",
-        "grid_rate": "0.002355396960131370613881109580",
-        "grid_rate_pct": "0.2355%",
-        "atr": "103.7528571428571428571428571",
-        "atr_rate_pct": "0.2355%",
-        "mean_range_rate_pct": "0.0879%",
+        "resistance": "44329.1030000000",
+        "grid_rate": "0.002507365627271261271298430404",
+        "grid_rate_pct": "0.2507%",
+        "atr": "110.6614285714285714285714286",
+        "atr_rate_pct": "0.2507%",
+        "mean_range_rate_pct": "0.0867%",
         "round_trip_fee_rate_pct": "0.1000%",
         "sample_size": 120,
-        "last_close": "44048.99000000"
+        "last_close": "44134.54000000"
       },
       "daily_levels": {
         "support": "59133.1830000000",
@@ -148,23 +148,23 @@
         "grid_rate": "0.004",
         "grid_rate_pct": "0.4000%",
         "atr": "3510.582142857142857142857143",
-        "atr_rate_pct": "7.9697%",
-        "mean_range_rate_pct": "5.4069%",
+        "atr_rate_pct": "7.9543%",
+        "mean_range_rate_pct": "5.3964%",
         "round_trip_fee_rate_pct": "0.1000%",
         "sample_size": 120,
-        "last_close": "44048.99000000"
+        "last_close": "44134.54000000"
       },
       "blended_levels": {
         "support": "43000.0000000000",
-        "resistance": "44389.2320000000",
+        "resistance": "44329.1030000000",
         "grid_rate": "0.004",
         "grid_rate_pct": "0.4000%",
-        "atr": "103.7528571428571428571428571",
-        "atr_rate_pct": "0.2355%",
-        "mean_range_rate_pct": "0.0879%",
+        "atr": "110.6614285714285714285714286",
+        "atr_rate_pct": "0.2507%",
+        "mean_range_rate_pct": "0.0867%",
         "round_trip_fee_rate_pct": "0.1000%",
         "sample_size": 120,
-        "last_close": "44048.99000000"
+        "last_close": "44134.54000000"
       }
     },
     {
@@ -219,5 +219,5 @@
       }
     }
   ],
-  "daily_btc_eth_close_correlation": "0.686275"
+  "daily_btc_eth_close_correlation": "0.686274"
 }
