@@ -1,10 +1,32 @@
 # USDT 왕복 스캘핑 봇
 
+[![Tests](https://img.shields.io/badge/tests-unittest%2038%20passing-12b76a)](#설치와-실행)
+[![Actions](https://github.com/LEEYOUNGJIN-GIT/btc/actions/workflows/refresh-ohlcv.yml/badge.svg)](https://github.com/LEEYOUNGJIN-GIT/btc/actions/workflows/refresh-ohlcv.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-3776ab)
+
 업비트 USDT 현물(기본 `USDT-BTC`)에서 **지정가 매수 → 목표가 지정가 매도**를 반복합니다. 현물이므로 숏은 하지 않고, 현금(USDT)과 코인 중 하나만 들고 있습니다.
 
 기본값은 **모의거래**입니다. 실주문은 `.env`에서 `DRY_RUN=false`와 `LIVE_TRADING_CONFIRM=YES`를 같이 켜야 나갑니다.
 
 이 프로그램은 투자 자문이 아닙니다. 수수료, 미체결, 슬리피지, 봇 중단으로 원금이 줄 수 있습니다.
+
+## 한눈에 보기
+
+| 항목 | 내용 |
+| --- | --- |
+| **해결하는 문제** | 변동성 박스 하단의 지정가 매수 → 수수료·목표 순수익(기본 0.25%) 확보 시 지정가 매도 왕복을 자동화 (숏 없음, 현물) |
+| **핵심 안전장치** | 기본 모의거래 · 실주문 이중 확인(`DRY_RUN=false` + `LIVE_TRADING_CONFIRM=YES`) · 손절 · 손절 후 쿨다운 · 일일 손실 한도 · 미체결 재호가 |
+| **아키텍처** | `backfill.py`(5년 일봉·7일 분봉) → `analyzer.py`(ATR·박스·동적 그리드) → `scalp_zone.py`(멀티TF 진입 구간) → `strategy.py`(주문 단가) → `main.py`(상태 머신) → `report.py`(리포트) + GitHub Actions 매일 00:15 UTC 갱신 |
+| **테스트** | `python -m unittest discover -s tests -v` — 38 tests |
+
+**샘플 출력** (`data/reports/analysis.md`, 2026-12-23 UTC 갱신)
+
+```text
+### USDT-BTC — 스캘핑 구간 (분봉+일봉)
+- bias `long_bias` / actionable `True` — 일봉 하단+이평 위: 분봉 스캘핑 유리
+- 진입 구간: 45762.687208 ~ 46540.034000 (목표 0.4000%, 손절 0.5000%)
+- 참고 매수 46151.36 → 목표가 46335.97 / 손절 45920.60 / 일봉위치 2.9799%
+```
 
 ## 동작
 
